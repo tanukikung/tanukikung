@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 275" width="880" height="275">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="55%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+
+    <radialGradient id="glowCyan" cx="82%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22">
+        <animate attributeName="stop-opacity" values="0.12;0.28;0.12" dur="4.5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowGreen" cx="18%" cy="85%" r="42%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.16">
+        <animate attributeName="stop-opacity" values="0.08;0.22;0.08" dur="5.5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1f2937" stroke-width="0.7" stroke-opacity="0.55"/>
+    </pattern>
+
+    <style>
+      .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .cursor { animation: blink 1s step-end infinite; }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+      .scanline { animation: scan 6s linear infinite; }
+      @keyframes scan {
+        0% { transform: translateY(0px); opacity: 0; }
+        15% { opacity: 0.4; }
+        85% { opacity: 0.4; }
+        100% { transform: translateY(220px); opacity: 0; }
+      }
+      .line1 { animation: fadeSlide 0.5s ease-out 0.05s both; }
+      .line2 { animation: fadeSlide 0.5s ease-out 0.35s both; }
+      .line3 { animation: fadeSlide 0.5s ease-out 0.65s both; }
+      .line4 { animation: fadeSlide 0.5s ease-out 0.95s both; }
+      @keyframes fadeSlide {
+        from { opacity: 0; transform: translateX(-8px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .wave {
+        stroke-dasharray: 180;
+        animation: pulseWave 3s linear infinite;
+      }
+      @keyframes pulseWave {
+        from { stroke-dashoffset: 360; }
+        to { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="2" y="2" width="876" height="271" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="2" y="2" width="876" height="271" rx="14" fill="url(#grid)"/>
+  <rect x="2" y="2" width="876" height="271" rx="14" fill="url(#glowCyan)"/>
+  <rect x="2" y="2" width="876" height="271" rx="14" fill="url(#glowGreen)"/>
+
+  <!-- Subtle Horizontal Scanline -->
+  <line class="scanline" x1="4" y1="44" x2="876" y2="44" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.3"/>
+
+  <!-- Top Window Bar -->
+  <path d="M 3 16 Q 3 3 16 3 L 864 3 Q 877 3 877 16 L 877 42 L 3 42 Z" fill="#161b22" opacity="0.94"/>
+  <line x1="3" y1="42" x2="877" y2="42" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Traffic Lights -->
+  <circle cx="24" cy="22" r="5.5" fill="#ff5f56"/>
+  <circle cx="42" cy="22" r="5.5" fill="#ffbd2e"/>
+  <circle cx="60" cy="22" r="5.5" fill="#27c93f"/>
+
+  <text x="440" y="26" text-anchor="middle" class="mono" font-size="11.5" fill="#8b949e">anand@chula-ie: ~/portfolio-systems (zsh)</text>
+
+  <!-- Live Status Pill (Top Right) -->
+  <rect x="684" y="11" width="176" height="22" rx="11" fill="#0d2818" stroke="#238636" stroke-width="1"/>
+  <circle cx="698" cy="22" r="4" fill="#3fb950">
+    <animate attributeName="r" values="3.2;5.2;3.2" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="709" y="26" class="mono" font-size="10" font-weight="600" fill="#3fb950">OPEN TO JUNIOR ROLES</text>
+
+  <!-- Line 1: Main Name & Degree -->
+  <g class="line1">
+    <text x="36" y="96" class="sans" font-size="27" font-weight="800" fill="#f0f6fc" letter-spacing="-0.4">Anand Tunchavanich</text>
+    <text x="314" y="96" class="mono" font-size="12.5" fill="#38bdf8">// B.Eng. Industrial Engineering, Chulalongkorn Univ.</text>
+  </g>
+
+  <!-- Line 2: Focus Areas -->
+  <g class="line2">
+    <text x="36" y="136" class="mono" font-size="12.2" fill="#34d399">$ cat focus.txt</text>
+    <text x="192" y="136" class="mono" font-size="12.2" fill="#c9d1d9">-&gt; AI Automation · Solution Consulting · System Analysis · PM</text>
+  </g>
+
+  <!-- Line 3: Core Projects -->
+  <g class="line3">
+    <text x="36" y="172" class="mono" font-size="12.2" fill="#34d399">$ ls ./projects</text>
+    <text x="192" y="172" class="mono" font-size="12" fill="#e6edf3">apartment-239u/   ie106-dss/   simio-mcp/   quant-macro-bot/</text>
+  </g>
+
+  <!-- Line 4: Philosophy + Blinking Cursor -->
+  <g class="line4">
+    <text x="36" y="208" class="mono" font-size="12.2" fill="#34d399">$ echo $GOAL</text>
+    <text x="192" y="208" class="mono" font-size="12" fill="#8b949e">&quot;Simplifying repetitive spreadsheet &amp; manual workflows with code.&quot;</text>
+    <rect class="cursor" x="676" y="196" width="8" height="15" fill="#38bdf8"/>
+  </g>
+
+  <!-- Animated Live Telemetry Sparkline Box (Right Side) -->
+  <g transform="translate(718, 120)">
+    <rect width="128" height="68" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+    <text x="10" y="17" class="mono" font-size="8.5" fill="#8b949e">AUTOMATION BUS</text>
+    <polyline points="10,48 26,44 38,30 50,50 64,24 78,42 92,34 106,28 118,38" fill="none" stroke="#38bdf8" stroke-width="1.8" class="wave"/>
+    <text x="10" y="61" class="mono" font-size="8" fill="#34d399">● ACTIVE PIPELINES</text>
+  </g>
+
+  <!-- Bottom Telemetry Footer Bar -->
+  <line x1="36" y1="236" x2="844" y2="236" stroke="#21262d" stroke-width="1"/>
+  <text x="36" y="255" class="mono" font-size="10.5" fill="#8b949e">LOC: Bangkok, TH</text>
+  <text x="188" y="255" class="mono" font-size="10.5" fill="#8b949e">STACK: Python · TypeScript · Next.js · FastAPI · PostgreSQL · Docker · MCP</text>
+  <text x="844" y="255" text-anchor="end" class="mono" font-size="10.5" fill="#58a6ff">SYS_STATUS: ONLINE</text>
+</svg>
